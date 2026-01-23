@@ -1,11 +1,11 @@
-
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { Countdown } from './Countdown';
 
 const HERO_BG = "https://lh3.googleusercontent.com/aida-public/AB6AXuBGKMeJjd8Ny6E0nslFciPUkWRDeLy0CJKK1NPccHn47_XnKOF8uziQORUhFmy_rxeCqfLSwGYXUlhuWirfM_FJk1nRNbSN5TyNatopMUg_n_5BI43Q2VCCo9uP_Rhb5mGDbCw6SykM_RGTpZB9BATBie_TU-oNJ5s3JwaBksclwBPZN8srEXSc_Tk4ktqW9wFQ9yK-e7kGzTCzYjRWHQxgNjHICa2tcv4s1adowjpkNQWlPJo7PuKPXmqJyxr8T6mtU4BLtoxvIok";
 
 export const Hero: React.FC = () => {
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 overflow-hidden">
+    <section className="relative min-h-screen flex flex-col items-center justify-center pt-40 text-center px-6 overflow-hidden">
       {/* Background Image & Cinematic Overlays */}
       <div className="absolute inset-0 z-0">
         <img
@@ -38,6 +38,11 @@ export const Hero: React.FC = () => {
               AVINYAA<span className="text-primary">'26</span>
             </span>
           </h1>
+
+          {/* Symposium Subtitle */}
+          <p className="mt-6 text-sm md:text-base lg:text-lg text-gray-600 dark:text-gray-400 font-light tracking-[0.3em] uppercase opacity-70 transition-colors duration-500">
+            National Level Symposium
+          </p>
         </div>
 
         {/* Tagline - Spaced as per Image */}
@@ -45,19 +50,23 @@ export const Hero: React.FC = () => {
           Where Innovation Meets Infinity
         </p>
 
-        {/* Optional CTAs (Kept from before but styled more subtly to match the cleaner look) */}
-        <div className="flex flex-col sm:flex-row gap-8 justify-center items-center mt-20 opacity-80 hover:opacity-100 transition-opacity">
-          <button className="group relative px-14 py-4 border border-primary/50 text-gray-900 dark:text-white text-[10px] font-display font-black uppercase tracking-[0.5em] overflow-hidden transition-all hover:bg-primary/20">
-            <span className="relative z-10">Initiate Launch</span>
-            <div className="absolute top-0 right-0 w-1.5 h-1.5 border-t border-r border-gray-900 dark:border-white transition-colors"></div>
-            <div className="absolute bottom-0 left-0 w-1.5 h-1.5 border-b border-l border-gray-900 dark:border-white transition-colors"></div>
-          </button>
-        </div>
-      </div>
+        {/* Launch Countdown */}
+        <div className="flex flex-col gap-6 justify-center items-center mt-20 opacity-90 hover:opacity-100 transition-opacity">
+          {/* Event Date */}
+          <span className="text-xs md:text-sm font-display font-medium tracking-[0.2em] text-gray-700 dark:text-gray-300">
+            February 9, 2026
+          </span>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 opacity-20 hover:opacity-50 transition-opacity cursor-pointer">
-        <span className="material-symbols-outlined text-4xl font-thin animate-bounce">keyboard_double_arrow_down</span>
+          <span className="text-[10px] md:text-xs font-display font-bold uppercase tracking-[0.25em] text-gray-500 dark:text-gray-400">
+            Initiating launch in count of
+          </span>
+
+          <div className="scale-110 md:scale-125 font-mono text-gray-900 dark:text-white">
+            <Countdown targetDate="2026-02-09T00:00:00" />
+          </div>
+
+          <div className="h-px w-24 bg-gradient-to-r from-transparent via-primary/50 to-transparent mt-2"></div>
+        </div>
       </div>
     </section>
   );

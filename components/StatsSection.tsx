@@ -14,7 +14,7 @@ export const StatsSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 md:gap-20">
           {stats.map((stat) => (
-            <div key={stat.id} className="text-center group relative">
+            <div key={stat.id} className="text-center group relative invisible">
               <div className="absolute -top-6 left-1/2 -translate-x-1/2 text-5xl md:text-7xl font-display font-black text-white/[0.03] group-hover:text-white/[0.06] transition-colors pointer-events-none">
                 {stat.id}
               </div>
